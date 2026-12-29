@@ -11,26 +11,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --coral: #F0436A; --coral-deep: #D62F5F; --tint: #FFF0F3;
+    --brand: #2F6BFF; --brand-deep: #1D4ED8; --tint: #EEF3FF;
+    --r-sm: 7px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px;
     --ink: #222; --slate: #6A6A6A; --line: #DDD; --mist: #F7F7F7;
   }
   * { box-sizing: border-box; margin: 0; }
+  /* Squircle corners everywhere. Squircles look smaller than circular corners at the same
+     radius, so radii grow where the browser supports corner-shape. */
+  @supports (corner-shape: squircle) {
+    :root { --r-sm: 11px; --r-md: 19px; --r-lg: 26px; --r-xl: 38px; }
+    * { corner-shape: squircle; }
+  }
   body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 560px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 20px 0; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--coral); }
-  .logo { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #F65C7C, var(--coral-deep)); position: relative; }
-  .logo::after { content: ""; position: absolute; inset: 8px 6px 6px 10px; border-radius: 4px; background: #fff; box-shadow: -4px -2px 0 rgba(255,255,255,.55); }
+  header { padding: 20px 0; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--brand); }
+  .logo { width: 32px; height: 32px; border-radius: var(--r-md); background: linear-gradient(135deg, #5A8FFF, var(--brand-deep)); position: relative; }
+  .logo::after { content: ""; position: absolute; inset: 8px 6px 6px 10px; border-radius: 3px; background: #fff; box-shadow: -4px -2px 0 rgba(255,255,255,.55); }
   .hero { background: linear-gradient(var(--tint), #fff); padding: 40px 0 8px; }
   .phones { position: relative; height: 230px; display: flex; justify-content: center; margin-bottom: 28px; }
-  .phone { position: absolute; width: 120px; height: 200px; border-radius: 24px; padding: 16px; display: grid; grid-template-columns: repeat(3, 22px); grid-auto-rows: 22px; gap: 10px; align-content: start; }
-  .phone i { border-radius: 7px; display: block; }
-  .phone.a { background: #fff; transform: translateX(-42px) rotate(-8deg); box-shadow: 0 16px 40px rgba(214,47,95,.18); }
+  .phone { position: absolute; width: 120px; height: 200px; border-radius: var(--r-xl); padding: 16px; display: grid; grid-template-columns: repeat(3, 22px); grid-auto-rows: 22px; gap: 10px; align-content: start; }
+  .phone i { border-radius: var(--r-sm); display: block; }
+  .phone.a { background: #fff; transform: translateX(-42px) rotate(-8deg); box-shadow: 0 16px 40px rgba(29,78,216,.16); }
   .phone.a i { background: var(--line); }
-  .phone.b { background: linear-gradient(150deg, #F65C7C, var(--coral-deep)); transform: translateX(42px) translateY(-10px) rotate(6deg); box-shadow: 0 18px 44px rgba(214,47,95,.4); }
+  .phone.b { background: linear-gradient(150deg, #5A8FFF, var(--brand-deep)); transform: translateX(42px) translateY(-10px) rotate(6deg); box-shadow: 0 18px 44px rgba(29,78,216,.38); }
   .phone.b i { background: rgba(255,255,255,.55); }
   h1 { font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
   .lead { margin-top: 12px; font-size: 18px; line-height: 1.55; color: var(--slate); }
-  .cta { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; height: 58px; border-radius: 12px; background: linear-gradient(90deg, #F45A79, var(--coral), var(--coral-deep)); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; transition: transform .1s; }
+  .cta { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; height: 58px; border-radius: var(--r-md); background: linear-gradient(90deg, #4C86FF, var(--brand), var(--brand-deep)); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; transition: transform .1s; }
   .cta:active { transform: scale(.98); }
   .meta { margin-top: 12px; text-align: center; font-size: 13px; color: var(--slate); }
   hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
@@ -41,7 +48,7 @@
   .steps b { display: block; font-weight: 600; margin-bottom: 2px; }
   .steps span, .card p { color: var(--slate); line-height: 1.5; font-size: 15px; }
   .grid { display: grid; gap: 14px; }
-  .card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
   .card b { display: block; font-weight: 600; margin-bottom: 4px; }
   footer { padding: 40px 0 56px; font-size: 13px; color: var(--slate); text-align: center; }
   footer a { color: var(--ink); }
