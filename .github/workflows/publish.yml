@@ -26,7 +26,7 @@ jobs:
             echo "v$VERSION already published"; exit 0
           fi
           gh release create "v$VERSION" parallel-space.apk parallel-space.apk.sha256 \
-            --target main --title "Parallel Space $VERSION" --notes-file notes.md --latest
+            --target main --title "CloneDeck $VERSION" --notes-file notes.md --latest
 
       - name: Update the Play test build
         if: hashFiles('play-test.apk') != ''
@@ -40,4 +40,4 @@ jobs:
           gh release view play-test >/dev/null 2>&1 || gh release create play-test \
             --target main --prerelease --title "Play test build" --notes "Test build for Google Play."
           gh release upload play-test play-test.apk --clobber
-          gh release edit play-test --notes "Test build for Google Play, from version $VERSION. Installs next to Parallel Space."
+          gh release edit play-test --notes "Test build for Google Play, from version $VERSION. Installs next to CloneDeck."
