@@ -76,7 +76,7 @@
       </div>
       <h1>Two of everything.</h1>
       <p class="lead">Run a second copy of any app with its own login and data. A work and personal account, side by side.</p>
-      <a class="cta" id="download" href="https://github.com/github-bishwajeet/parallel-space-releases/releases/latest/download/parallel-space.apk">
+      <a class="cta" id="download" href="https://github.com/github-bishwajeet/clonedeck-releases/releases/latest/download/clonedeck.apk">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zM5 18h14v2H5z"/></svg>
         Download for Android
       </a>
@@ -101,14 +101,14 @@
     </div>
   </main>
 
-  <footer><a href="https://github.com/github-bishwajeet/parallel-space-releases/releases">All releases</a> · <a href="privacy">Privacy policy</a></footer>
+  <footer><a href="https://github.com/github-bishwajeet/clonedeck-releases/releases">All releases</a> · <a href="privacy">Privacy policy</a></footer>
 
 <script>
-  fetch("https://api.github.com/repos/github-bishwajeet/parallel-space-releases/releases/latest")
+  fetch("https://api.github.com/repos/github-bishwajeet/clonedeck-releases/releases/latest")
     .then(r => r.ok ? r.json() : null)
     .then(r => {
       if (!r) return;
-      const apk = (r.assets || []).find(a => a.name === "parallel-space.apk");
+      const apk = (r.assets || []).find(a => a.name === "clonedeck.apk");
       const mb = apk ? " · " + (apk.size / 1048576).toFixed(1) + " MB" : "";
       document.getElementById("meta").textContent =
         "Version " + r.tag_name.replace(/^v/, "") + mb + " · Android 9 or newer · Free";

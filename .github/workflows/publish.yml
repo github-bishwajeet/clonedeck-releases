@@ -25,7 +25,7 @@ jobs:
           if gh release view "v$VERSION" >/dev/null 2>&1; then
             echo "v$VERSION already published"; exit 0
           fi
-          gh release create "v$VERSION" parallel-space.apk parallel-space.apk.sha256 \
+          gh release create "v$VERSION" clonedeck.apk clonedeck.apk.sha256 \
             --target main --title "CloneDeck $VERSION" --notes-file notes.md --latest
 
       - name: Update the Play test build
