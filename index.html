@@ -36,8 +36,8 @@
   .logo { display: block; height: 26px; width: auto; color: var(--ink); }
   .hero { background: linear-gradient(var(--tint), #fff); padding: 0 0 8px; overflow-x: clip; }
   .hero .wrap { padding-top: 4px; }
-  /* Screenshots held like a hand of cards, all leaning left, with the front card on the right.
-     Every few seconds the front card slides out to the right and tucks in at the back,
+  /* Screenshots held like a hand of cards, all leaning right, with the front card on the left.
+     Every few seconds the front card slides out to the left and tucks in at the back,
      and the other two each move up one place. */
   .fan { --w: clamp(130px, 34vw, 220px); position: relative; height: calc(var(--w) * 1.786 + 70px); margin: 8px 0 72px; cursor: pointer; }
   .shot { position: absolute; left: 50%; bottom: 24px; width: var(--w); aspect-ratio: 560 / 1000; margin-left: calc(var(--w) / -2);
@@ -45,10 +45,10 @@
     transform-origin: 50% 100%; box-shadow: 0 14px 34px rgba(29,78,216,.2);
     transition: transform .75s cubic-bezier(.3,.7,.2,1), filter .75s, opacity .75s; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .shot[data-slot="back"]    { transform: translateX(-22%) rotate(-24deg); z-index: 1; filter: brightness(.93); }
-  .shot[data-slot="middle"]  { transform: translateX(0) rotate(-12deg); z-index: 2; filter: brightness(.97); }
-  .shot[data-slot="front"]   { transform: translateX(24%) rotate(-2deg); z-index: 3; box-shadow: 0 24px 54px rgba(29,78,216,.32); }
-  .shot[data-slot="leaving"] { transform: translateX(90%) translateY(-6%) rotate(10deg); z-index: 4; transition-duration: .55s; }
+  .shot[data-slot="back"]    { transform: translateX(22%) rotate(24deg); z-index: 1; filter: brightness(.93); }
+  .shot[data-slot="middle"]  { transform: translateX(0) rotate(12deg); z-index: 2; filter: brightness(.97); }
+  .shot[data-slot="front"]   { transform: translateX(-24%) rotate(2deg); z-index: 3; box-shadow: 0 24px 54px rgba(29,78,216,.32); }
+  .shot[data-slot="leaving"] { transform: translateX(-90%) translateY(-6%) rotate(-10deg); z-index: 4; transition-duration: .55s; }
   .fan.dealing .shot { transform: translateY(40px) scale(.85); opacity: 0; }
   @media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
   h1 { font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
@@ -114,7 +114,7 @@
   <footer><a href="https://github.com/github-bishwajeet/clonedeck-releases/releases">All releases</a> · <a href="privacy">Privacy policy</a></footer>
 
 <script>
-  // The cards are listed back to front. Each turn the front card slides out to the right,
+  // The cards are listed back to front. Each turn the front card slides out to the left,
   // then tucks in behind the stack while the other two each move up one place.
   (() => {
     const fan = document.getElementById("fan");
