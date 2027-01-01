@@ -1,0 +1,1 @@
+- Play updates: fix release lint and the update flow (#3)

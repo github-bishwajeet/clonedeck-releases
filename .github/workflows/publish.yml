@@ -1,0 +1,43 @@
+name: Publish release
+
+# The private source repo force-pushes a single commit to the `incoming` branch
+# containing the signed APK, version and notes. This turns it into a GitHub Release.
+on:
+  push:
+    branches: [incoming]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: incoming
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          VERSION=$(cat version.txt)
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION already published"; exit 0
+          fi
+          gh release create "v$VERSION" clonedeck.apk clonedeck.apk.sha256 \
+            --target main --title "CloneDeck $VERSION" --notes-file notes.md --latest
+
+      - name: Update the Play test build
+        if: hashFiles('play-test.apk') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # One fixed pre-release, replaced each time. Pre-releases never count as "latest",
+          # so the app's updater ignores it.
+          VERSION=$(cat version.txt)
+          gh release view play-test >/dev/null 2>&1 || gh release create play-test \
+            --target main --prerelease --title "Play test build" --notes "Test build for Google Play."
+          gh release upload play-test play-test.apk --clobber
+          gh release edit play-test --notes "Test build for Google Play, from version $VERSION. Installs next to CloneDeck."
